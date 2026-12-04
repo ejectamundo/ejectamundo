@@ -1,0 +1,4 @@
+.build/
+.swiftpm/
+Ejectamundo.app/
+.DS_Store
