@@ -22,11 +22,13 @@ There are two ways to install Ejectamundo. Pick one: using both would start two 
 ### Option 1: Homebrew
 
 ```bash
-brew install ejectamundo/tap/ejectamundo
+brew tap ejectamundo/tap
+brew trust ejectamundo/tap
+brew install ejectamundo
 brew services start ejectamundo
 ```
 
-Homebrew builds the app from source, and `brew services` starts it now and at every login. To upgrade, run `brew upgrade ejectamundo`.
+Homebrew requires third-party taps to be trusted before it will install from them, which is what `brew trust` does. Homebrew then builds the app from source, and `brew services` starts it now and at every login. To upgrade, run `brew upgrade ejectamundo`.
 
 ### Option 2: Install script
 
