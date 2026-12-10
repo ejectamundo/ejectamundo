@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-10
+
+### Fixed
+
+- External drives with fixed media, such as USB SSDs and NVMe enclosures, now show the eject icon. Previously only volumes with removable or ejectable media (SD cards, some thumb drives, disk images) did.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

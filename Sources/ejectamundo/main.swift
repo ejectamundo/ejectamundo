@@ -12,6 +12,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         .volumeIsEjectableKey,
         .volumeIsRemovableKey,
         .volumeIsRootFileSystemKey,
+        .volumeIsInternalKey,
+        .volumeIsLocalKey,
     ]
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -67,7 +69,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if values.volumeIsRootFileSystem == true {
                 return false
             }
-            return values.volumeIsEjectable == true || values.volumeIsRemovable == true
+            // Ejectable/removable describe the media, so they're false for
+            // external drives with fixed media (USB SSDs, NVMe enclosures).
+            // Finder shows an eject button for those because the device is
+            // external, so match that. Requiring local excludes network shares.
+            return values.volumeIsEjectable == true
+                || values.volumeIsRemovable == true
+                || (values.volumeIsInternal == false && values.volumeIsLocal == true)
         }.sorted { lhs, rhs in
             volumeName(for: lhs) < volumeName(for: rhs)
         }
